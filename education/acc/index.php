@@ -1,7 +1,7 @@
 <? include "../../config/core_edu.php";
 
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /education/');
+	if (!$user_id) go('/education/');
 
 	// Сайттың баптаулары
 	$menu_name = 'acc';
@@ -20,7 +20,7 @@
 		<div class="up_top">
 			<div class="up_lg">
 				<div class="up_logo">
-					<? if ($user['img']): ?> <div class="up_logo_c lazy_img" data-src="/assets/uploads/users/<?=$user['img']?>"></div>
+					<? if ($user['img']): ?> <div class="up_logo_c lazy_img" data-src="<?=fun::file('users', $user['img'])?>"></div>
 					<? else: ?> <div class="up_logo_icons lazy_img" data-src="/assets/img/icons/princess_light-skin-tone_1f478-1f3fb_1f3fb.png"></div> <? endif ?>
 				</div>
 				<div class="up_logo_upd"><i class="fal fa-camera"></i></div>

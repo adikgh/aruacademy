@@ -1,7 +1,7 @@
 <? include "../../../config/core_edu.php";
 	
 	// Қолданушыны тексеру
-	if (!$user_right) header('location: /education/');
+	if (!$user_right) go('/education/');
 
 
 	// Курс деректері
@@ -16,8 +16,8 @@
 			$home_work = fun::cours_work($cours_id);
 
 			// if ($course_d['info']) $course_d = array_merge($course_d, fun::course_info($course_d['id']));
-		} else header('location: /education/');
-	} else header('location: /education/');
+		} else go('/education/');
+	} else go('/education/');
 
 	// Тариф деректері
 	$pack_all = db::query("select * from c_pack where cours_id = '$cours_id' order by number asc");
@@ -66,7 +66,7 @@
 					<div class="uitemci_ck">
 						<div class="uitemci_ckt">
 							<div class="uitemci_cktl"><h1 class="uitemci_h"><?=$cours_d['name_'.$lang]?><?=($cours_d['add_name_'.$lang]?' ('.$cours_d['add_name_'.$lang].')':'')?></h1></div>
-							<div class="uitemci_cktr"><div class="lazy_img" data-src="/assets/uploads/course/<?=$cours_d['img']?>"></div></div>
+							<div class="uitemci_cktr"><div class="lazy_img" data-src="<?=fun::file('course', $cours_d['img'])?>"></div></div>
 						</div>
 					</div>
 
@@ -115,15 +115,15 @@
 												<div class="menu_c">
 													<div class="menu_ci copy_block_b">
 														<div class="menu_cin"><i class="fal fa-copy"></i></div>
-														<div class="menu_cih">Копировать</div>
+														<div class="menu_cih">Көшіру</div>
 													</div>
 													<div class="menu_ci ">
 														<div class="menu_cin"><i class="fal fa-pen"></i></div>
-														<div class="menu_cih">Изменить</div>
+														<div class="menu_cih">Өзгерту</div>
 													</div>
 													<div class="menu_ci ">
 														<div class="menu_cin"><i class="fal fa-trash"></i></div>
-														<div class="menu_cih">Удалить</div>
+														<div class="menu_cih">Өшіру</div>
 													</div>
 												</div>
 											</div>
@@ -158,7 +158,7 @@
 							<? endwhile ?>
 
 							<div coursls_i class="coursls_i_rg">
-								<div class="btn btn_k ">
+								<div class="btn btn_k add_block_b">
 									<i class="fal fa-plus"></i>
 									<span>Бөлім қосу</span>
 								</div>
@@ -185,66 +185,12 @@
 
 <? include "../../block/footer.php"; ?>
 
-	<!-- cours edit -->
-	<div class="pop_bl pop_bl2 cours_edit_block">
-		<div class="pop_bl_a cours_edit_back"></div>
-		<div class="pop_bl_c">
-			<div class="head_c">
-				<h5>Курс өзгерту</h5>
-				<div class="btn btn_dd2 cours_edit_back"><i class="fal fa-times"></i></div>
-			</div>
-			<div class="pop_bl_cl lazy_c">
-				<div class="form_c">
-					<div class="form_im">
-						<div class="form_span">Курстың атауы:</div>
-                  <input type="text" class="form_txt cours_name" placeholder="Атауын жазыңыз" data-lenght="2" value="<?=$cours_d['name_kz']?>" />
-						<i class="fal fa-text form_icon"></i>
-               </div>
-					<div class="form_im">
-						<div class="form_span">Доступ уақыты:</div>
-                  <input type="tel" class="form_txt fr_days cours_access" placeholder="60 күн" data-lenght="1" value="<?=$cours_d['access']?>" />
-						<i class="fal fa-calendar-alt form_icon"></i>
-               </div>
-					<div class="form_im">
-						<div class="form_span">Автор:</div>
-						<input type="text" class="form_txt cours_autor" placeholder="Авторды жазыңыз" data-lenght="2" value="<?=$cours_d['autor']?>" />
-						<i class="fal fa-user-graduate form_icon"></i>
-					</div>
-
-					<div class="form_im">
-						<div class="form_span">Курс фотосы:</div>
-						<input type="file" class="cours_img file dsp_n" accept=".png, .jpeg, .jpg">
-						<div class="form_im_img cours_img_add <?=($cours_d['img']?'form_im_img2':'')?>" <?=($cours_d['img']?'style="background-image: url(/assets/img/cours/'.$cours_d['img'].')"':'')?> data-txt="Фотоны жаңарту">Құрылғыдан таңдау</div>
-					</div>
-
-					<div class="form_im">
-						<div class="form_span">Бағасы:</div>
-						<div class="form_imc">
-							<input type="tel" class="form_txt fr_price cours_price" placeholder="10.000 тг" data-lenght="1" value="<?=$cours_d['price']?>" />
-							<i class="fal fa-tenge form_icon"></i>
-						</div>
-					</div>
-					<div class="form_im">
-						<div class="form_span">Жіңілдетілген бағасы:</div>
-						<div class="form_imc">
-							<input type="tel" class="form_txt fr_price cours_price_sole" placeholder="10.000 тг" data-lenght="1" value="<?=$cours_d['price_sole']?>" />
-							<i class="fal fa-tenge form_icon"></i>
-						</div>
-					</div>
-
-					<div class="form_im form_im_bn"><div class="btn btn_cours_edit" data-cours-id="<?=$cours_id?>"><i class="far fa-check"></i><span>Сақтау</span></div></div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-
 	<!-- course copy -->
 	<div class="pop_bl pop_bl2 cours_copy">
 		<div class="pop_bl_a cours_copy_back"></div>
 		<div class="pop_bl_c">
 			<div class="head_c txt_c">
-				<h5>Копировать модуль</h5>
+				<h5>Модульді көшіру</h5>
 				<div class="btn btn_dd2 cours_copy_back"><i class="fal fa-times"></i></div>
 			</div>
 			<div class="pop_bl_cl">
@@ -252,8 +198,8 @@
 					<? $course_all = db::query("select * from cours order by id asc"); ?>
 					<? if (mysqli_num_rows($course_all)): ?>
 						<div class="form_im form_sel">
-							<div class="form_span">Выберите блок:</div>
-							<div class="form_txt sel_clc course_cp_all" data-val="">Выбор:</div>
+							<div class="form_span">Бөлімді таңдаңыз:</div>
+							<div class="form_txt sel_clc course_cp_all" data-val="">Таңдау:</div>
 							<i class="fal fa-ballot-check form_icon"></i>
 							<i class="fal fa-caret-down form_icon_sel"></i>
 							<div class="form_im_sel sel_clc_i">
@@ -268,7 +214,7 @@
 
 					<div class="form_im form_im_bn">
 						<div class="btn btn_cours_copy" data-course="<?=$cours_id?>">
-							<span>Добавить</span>
+							<span>Қосу</span>
 						</div>
 					</div>
 				</div>
@@ -282,7 +228,7 @@
 		<div class="pop_bl_a block_copy_back"></div>
 		<div class="pop_bl_c">
 			<div class="head_c txt_c">
-				<h5>Копировать модуль</h5>
+				<h5>Модульді көшіру</h5>
 				<div class="btn btn_dd2 block_copy_back"><i class="fal fa-times"></i></div>
 			</div>
 			<div class="pop_bl_cl">
@@ -290,8 +236,8 @@
 					<? $block_all = db::query("select * from c_block order by id asc"); ?>
 					<? if (mysqli_num_rows($block_all)): ?>
 						<div class="form_im form_sel">
-							<div class="form_span">Выберите блок:</div>
-							<div class="form_txt sel_clc block_cp_all" data-val="">Выбор:</div>
+							<div class="form_span">Бөлімді таңдаңыз:</div>
+							<div class="form_txt sel_clc block_cp_all" data-val="">Таңдау:</div>
 							<i class="fal fa-ballot-check form_icon"></i>
 							<i class="fal fa-caret-down form_icon_sel"></i>
 							<div class="form_im_sel sel_clc_i">
@@ -306,7 +252,7 @@
 
 					<div class="form_im form_im_bn">
 						<div class="btn btn_block_copy" data-block="">
-							<span>Добавить</span>
+							<span>Қосу</span>
 						</div>
 					</div>
 				</div>
@@ -333,27 +279,9 @@
 						<i class="far fa-text form_icon"></i>
 					</div>
 
-					<div class="form_im form_im_toggle">
-						<div class="form_span">Информация жазу:</div>
-						<input type="checkbox" class="info_inp" data-val="" />
-						<div class="form_im_toggle_btn number1_clc"></div>
-					</div>
-					<div class="number1_block">
-						<div class="form_im">
-							<div class="form_span">Сабақ саны:</div>
-							<input type="tel" class="form_im_txt fr_number block_item" placeholder="12" data-lenght="1" />
-							<i class="fal fa-play form_icon"></i>
-						</div>
-						<div class="form_im">
-							<div class="form_span">Тапсырма саны:</div>
-							<input type="tel" class="form_im_txt fr_number block_assig" placeholder="3" data-lenght="1" />
-							<i class="fal fa-scroll-old form_icon"></i>
-						</div>
-					</div>
-
 					<div class="form_im form_im_bn">
-						<div class="btn btn_block_add" data-cours-id="<?=$course_id?>">
-							<span>Добавить</span>
+						<div class="btn btn_block_add" data-cours-id="<?=$cours_id?>" data-pack="<?=$pack_id?>">
+							<span>Қосу</span>
 						</div>
 					</div>
 				</div>
@@ -385,7 +313,7 @@
 					</div>
 
 					<div class="form_im">
-						<div class="form_span">Видео: (Yotube)</div>
+						<div class="form_span">Видео: (YouTube)</div>
 						<input type="url" class="form_txt fr_youtube lesson_youtube" placeholder="Сілтемесін қойыңыз" data-lenght="1" />
 						<i class="fal fa-play form_icon"></i>
 					</div>

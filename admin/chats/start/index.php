@@ -1,7 +1,7 @@
 <?php include "../../../../config/core.php";
 
 	// Қолданушыны тексеру
-	if (!$user_right) header('location: /user/');
+	if (!$user_right) go('/user/');
 
 	$type = 'all';
 	if ($_GET['type'] == 'club') {

@@ -1,7 +1,7 @@
 <? include "../../config/core_admin.php";
 
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /admin/');
+	if (!$user_id) go('/admin/');
 
 	// 
 	$cours = db::query("select * from cours ORDER BY ins_dt DESC");
@@ -42,7 +42,7 @@
 					<div class="uc_di">
 						<a class="uc_dio" href="/admin/course/?id=<?=$cours_d['id']?>&cat=<?=$cours_d['category_id']?>">
 							<div class="uc_di_img">
-								<div class="uc_di_imgc lazy_img" data-src="/assets/uploads/course/<?=$cours_d['img']?>"></div>
+								<div class="uc_di_imgc lazy_img" data-src="<?=fun::file('course', $cours_d['img'])?>"></div>
 								<div class="uc_dip">
 									<div class="uc_dipi"><?=fun::category_name($cours_d['category_id'], $lang)?></div>
 								</div>

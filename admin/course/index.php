@@ -16,7 +16,7 @@
 					<div class="uitemci_ck">
 						<div class="uitemci_ckt">
 							<div class="uitemci_cktl"><h1 class="uitemci_h"><?=$cours_d['name_'.$lang]?></h1></div>
-							<div class="uitemci_cktr"><div class="lazy_img" data-src="/assets/uploads/course/<?=$cours_d['img']?>"></div></div>
+							<div class="uitemci_cktr"><div class="lazy_img" data-src="<?=fun::file('course', $cours_d['img'])?>"></div></div>
 						</div>
 
 						<div class="uitemci_ckb">

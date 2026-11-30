@@ -1,7 +1,7 @@
 <?php include "../../config/core_edu.php";
 
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /education/');
+	if (!$user_id) go('/education/');
 
 	// Сайттың баптаулары
 	$menu_name = 'reviews';

@@ -1,7 +1,7 @@
 <?php include "../../../config/core_admin.php";
 
    // 
-   if (!$user_id) header('location: /user/');
+   if (!$user_id) go('/education/');
 
    if (isset($_GET['id']) || $_GET['id'] != '') {
       $lesson_id = $_GET['id'];
@@ -35,8 +35,8 @@
             if (($ls_d['number']==$number_next && $user_right) || ($ls_d['number']==$number_next && $ls_d['open'] == 1 && $weeks >= $number_next)) $lesson_next_id = $ls_d['id'];
          }
 
-      } else header('location: /admin/list');
-   } else header('location: /admin/list');
+      } else go('/admin/list');
+   } else go('/admin/list');
 
 
    // site setting

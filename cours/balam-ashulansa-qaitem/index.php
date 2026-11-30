@@ -93,7 +93,7 @@
 								<div class="lsb_it_name2">Балаңыздың ашушаңдығын анықтауға арналған диагностика</div>
 								<?php $test_nm = 'bt'; ?>
 								<?php $test = db::query("select * from test_data where type = '$test_nm'"); ?>
-								<?php while ($test_d = mysqli_fetch_assoc($test)): ?>
+								<?php while ($test && $test_d = mysqli_fetch_assoc($test)): ?>
 									<div class="lsb_icm">
 										<div class="lsb_it_name"><?=$test_d['number']?>. <?=$test_d['name']?></div>
 										<div class="form_im">

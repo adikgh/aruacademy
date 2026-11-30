@@ -1,7 +1,7 @@
 <? include dirname(__FILE__)."/../../config/core_admin.php";
 	
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /admin/');
+	if (!$user_id) go('/admin/');
 
 	// Курс деректері
 	if (isset($_GET['id']) || $_GET['id'] != '') {
@@ -14,8 +14,8 @@
 			
 			$home_work = fun::cours_work($cours_id);
 
-		} else header('location: /admin/list/');
-	} else header('location: /admin/list/');
+		} else go('/admin/list/');
+	} else go('/admin/list/');
 
    // Сайттың баптаулары
 	$menu_name = 'item';

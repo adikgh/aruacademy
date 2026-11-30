@@ -46,7 +46,7 @@
 						<div class="uc_di">
 							<a class="uc_dio <?=(!$item_d['sub_open']?'uc_di_lock':'')?>" <?=(!$item_d['sub_open']?'':'href="/admin/course/?id='.$item_d['id'].'&cat='.$item_d['category_id'].'"')?>>
 								<div class="uc_di_img">
-									<div class="uc_di_imgc lazy_img" data-src="/assets/uploads/course/<?=$item_d['img']?>"></div>
+									<div class="uc_di_imgc lazy_img" data-src="<?=fun::file('course', $item_d['img'])?>"></div>
 									<div class="uc_dip">
 										<? if ($item_d['sub_new']): ?><div class="uc_dipi uc_dipi_new">Жаңа</div><? endif ?>
 										<? if ($item_d['category_id']): ?><div class="uc_dipi"><?=fun::category_name($item_d['category_id'], $lang)?></div><? endif ?>

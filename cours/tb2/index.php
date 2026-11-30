@@ -161,7 +161,7 @@
 							<div class="cr3_crh"><?=$autor['name']?> <?=$autor['surname']?></div>
 							<div class="cr3_crl">
 								<?php $autor_id = $cours['autor_id']; ?>
-								<?php $autor_i = db::query("select * from autor_info where user_id = '$autor_id'"); ?>
+								<?php $autor_i = db::query("select * from user_autor_info where autor_id = '$autor_id'"); ?>
 								<?php while ($autor_id = mysqli_fetch_assoc($autor_i)): ?>
 									<div class="cr3_crli"><?=$autor_id['txt']?></div>
 								<?php endwhile ?>

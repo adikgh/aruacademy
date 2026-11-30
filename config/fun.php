@@ -1,8 +1,58 @@
-<?php 
+<?php
+
+// redirect and stop: the rest of the page must not run
+function go($url) {
+	header('location: '.$url);
+	exit;
+}
+ 
 
 class fun {
 	
 	function __construct() {}
+
+	// address of a file: a Drive id from the database, or a file name in assets/uploads
+	public static function file($dir, $v) {
+		if (!preg_match('/^[\w-]{25,60}$/', (string) $v)) return '/assets/uploads/'.$dir.'/'.$v;
+		return $dir == 'lesson' ? 'https://drive.google.com/file/d/'.$v.'/view' : 'https://lh3.googleusercontent.com/d/'.$v.'=w1600';
+	}
+
+	// course a block belongs to: its own or the one of its tariff
+	public static function block_cours($id) {
+		$b = self::block($id);
+		if (!$b) return 0;
+		return $b['cours_id'] ?: ($b['pack_id'] ? (self::pack($b['pack_id'])['cours_id'] ?? 0) : 0);
+	}
+
+	// active access to a course: the purchase row, 'club' or false
+	public static function cours_active($id, $user_id) {
+		$id = (int)$id; $user_id = (int)$user_id;
+		$buy = db::query("select * from c_buy where cours_id = $id and user_id = $user_id and off is null and (end_dt is null or date(end_dt) > curdate()) order by id desc limit 1");
+		if ($row = mysqli_fetch_assoc($buy)) return $row;
+		$club = db::query("select b.* from c_sub_buy b join c_sub_item i on i.sub_id = b.sub_id where b.user_id = $user_id and b.off is null and i.cours_id = $id limit 1");
+		return ($row = mysqli_fetch_assoc($club)) ? ['club' => 1, 'pack_id' => null] + $row : false;
+	}
+
+	// may this student open the lesson: bought, not expired, own tariff, already opened by date
+	public static function lesson_open($id, $user_id, $right = null) {
+		$l = self::lesson((int)$id);
+		if (!$l) return false;
+		if ($right) return true;
+		$b = self::block($l['block_id']);
+		$cours_id = self::block_cours($l['block_id']) ?: $l['cours_id'];
+		$buy = self::cours_active($cours_id, $user_id);
+		if (!$b || !$buy || !$l['open'] || !$b['open']) return false;
+		if ($buy['pack_id'] && $b['pack_id'] && $buy['pack_id'] != $b['pack_id']) return false;
+
+		$c = self::cours($cours_id);
+		$pack = !$buy['pack_id'] && $b['pack_id'] ? self::pack($b['pack_id']) : [];
+		$rule = fn($k) => ($pack[$k] ?? null) ?: ($c[$k] ?? null);
+		$every = (int)$rule('open_days');
+		if (!$every || !in_array((int)$rule('open_type'), [1, 2])) return true;
+		$number = $rule('open_type') == 1 ? $b['number'] : $l['number'];
+		$days = intval((strtotime(date('d.m.Y')) - strtotime($buy['ins_dt'])) / 86400);
+		return floor(($days + $every) / $every) > $number - (int)$rule('open_start');
+	}
 
 	// cours
 	public static function cours($id) {

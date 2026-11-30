@@ -1,8 +1,8 @@
 <? include "../../config/core_edu.php";
 
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /education/');
-	if ($user_right) header('location: /education/my/list.php');
+	if (!$user_id) go('/education/');
+	if ($user_right) go('/education/my/list.php');
 	
 	// 
 	fun::buy_end_off($user_id);
@@ -40,7 +40,7 @@
 					<div class="uc_di ">
 						<a class="uc_dio" href="/education/club/">
 							<div class="uc_di_img">
-								<div class="uc_di_imgc lazy_img" data-src="/assets/uploads/course/<?=$cours_d['img']?>"></div>
+								<div class="uc_di_imgc <?=($cours_d['img']?'lazy_img':'')?>" data-src="<?=fun::file('course', $cours_d['img'])?>"></div>
 							</div>
 							<div class="uc_dic">
 								<div class="uc_dih"><?=$cours_d['name_'.$lang]?></div>
@@ -70,10 +70,10 @@
 						<div class="uc_di <?=(!$open||$buy_d['off']?'uc_di_lock':'')?>">
 							<a class="uc_dio" href="/education/my/item.php?id=<?=$cours_d['id']?>&cat=<?=$cours_d['category_id']?>" data-id="<?=$buy_d['id']?>">
 								<div class="uc_di_img">
-									<div class="uc_di_imgc lazy_img" data-src="/assets/uploads/course/<?=$cours_d['img']?>"></div>
+									<div class="uc_di_imgc <?=($cours_d['img']?'lazy_img':'')?>" data-src="<?=fun::file('course', $cours_d['img'])?>"></div>
 									<div class="uc_dip">
 										<? if ($cours_d['new']): ?><div class="uc_dipi uc_dipi_new">Жаңа</div><? endif ?>
-										<div class="uc_dipi"><?=fun::category_name($cours_d['category_id'], $lang)?></div>
+										<? if ($cours_d['category_id']): ?><div class="uc_dipi"><?=fun::category_name($cours_d['category_id'], $lang)?></div><? endif ?>
 									</div>
 									<? if (!$open || $buy_d['off']): ?>
 										<!-- <div class="uc_di_imgs"><i class="fal fa-hourglass-end"></i></div> -->
@@ -117,9 +117,9 @@
 						<div class="uc_di uc_di_lock">
 							<a class="uc_dio" >
 								<div class="uc_di_img">
-									<div class="uc_di_imgc lazy_img" data-src="/assets/uploads/course/<?=$cours_d['img']?>"></div>
+									<div class="uc_di_imgc <?=($cours_d['img']?'lazy_img':'')?>" data-src="<?=fun::file('course', $cours_d['img'])?>"></div>
 									<div class="uc_dip">
-										<div class="uc_dipi"><?=fun::category_name($cours_d['category_id'], $lang)?></div>
+										<? if ($cours_d['category_id']): ?><div class="uc_dipi"><?=fun::category_name($cours_d['category_id'], $lang)?></div><? endif ?>
 									</div>
 									<div class="uc_di_imgs"><i class="fal fa-lock"></i></div>
 								</div>

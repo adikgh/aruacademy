@@ -1,5 +1,9 @@
 <?php include "../../../config/core_admin.php";
 
+	// admin only
+	if (!$user_right) { http_response_code(403); exit('403'); }
+
+
    // time
 	$ins_dt = $datetime;
 	$end_dt = date('Y-m-d H:i:s', strtotime("$datetime +2 month"));

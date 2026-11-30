@@ -3,6 +3,8 @@
     require 'db.php';
     require 'fun.php';
     require 't.php';
+    require 'host.php';
+    if (adm_path($_SERVER['SCRIPT_NAME'])) host_admin_only();
     require 'smsc_api.php';
     require 'var.php';
 
@@ -69,6 +71,9 @@
 
     // data
     $core = new core;
+
+    // admins sign in on adm., students on the main domain
+    if (core::$user_data && !host_allows(core::$user_data['right'])) $core->user_unset();
     $user = core::$user_data;
     $user_id = @$user['id'];
     $user_right = @$user['right'];

@@ -2,6 +2,7 @@
 
 	// 
 	if(isset($_GET['add_item_photo'])) {
+		require_once __DIR__.'/../../config/drive.php';
 		$path = '../../assets/uploads/course/';
 		$allow = array();
 		$deny = array(
@@ -28,7 +29,7 @@
 				elseif (!empty($allow) && !in_array(strtolower($parts['extension']), $allow)) $error = 'Файлды жүктей алмады';
 				elseif (!empty($deny) && in_array(strtolower($parts['extension']), $deny)) $error = 'Файлды жүктей алмады';
 				else {
-					if (move_uploaded_file($file['tmp_name'], $path . $name)) $success = '<p style="color: green">Файл «' . $name . '» успешно загружен.</p>';
+					if (drive_save($file['tmp_name'], $path . $name)) $success = '<p style="color: green">Файл «' . $name . '» успешно загружен.</p>';
 					else $error = 'Файлды жүктей алмады';
 				}
 			}

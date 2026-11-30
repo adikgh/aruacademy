@@ -1,7 +1,7 @@
 <? include "../config/core_admin.php";
 
 	// 
-	if ($user_id) header('location: /admin/');
+	if ($user_id) go('/admin/');
 
 	// site setting
 	$menu_name = 'sign';

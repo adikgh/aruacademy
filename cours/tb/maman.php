@@ -255,13 +255,13 @@
             <div class="swiper blo7_Swiper">
                <div class="swiper-wrapper">
                   <div class="swiper-slide">
-                     <div class="lz_o7 lz_o8" data-src="/assets/uploads/review/WhatsApp Image 2023-05-24 at 09.02.37.jpeg"></div>
+                     <div class="lz_o7 lz_o8" data-src="https://lh3.googleusercontent.com/d/1Lvc0SxuZpJhkIUoTyDqJ4WCV8QZ1T4Fl=w1600"></div>
                   </div>
                   <div class="swiper-slide">
-                     <div class="lz_o7" data-src="/assets/uploads/review/WhatsApp Image 2023-05-24 at 09.18.58.jpeg"></div>
+                     <div class="lz_o7" data-src="https://lh3.googleusercontent.com/d/1EGLj3Jzi8hzbamLjAFeP4ES7wFEINolk=w1600"></div>
                   </div>
                   <div class="swiper-slide">
-                     <div class="lz_o7 lz_o8" data-src="/assets/uploads/review/WhatsApp Image 2023-05-24 at 09.03.25.jpeg"></div>
+                     <div class="lz_o7 lz_o8" data-src="https://lh3.googleusercontent.com/d/1GELfXY-yRrDFZGSnzK0T1T0rqiAM7Cqm=w1600"></div>
                   </div>
                   <!-- <div class="swiper-slide">
                      <div class="player_o7" data-plyr-provider="youtube" data-plyr-embed-id="6qAcMgdJDrk"></div>

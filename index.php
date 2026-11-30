@@ -107,9 +107,9 @@
 			<div class="bq2_c">
 				<? $cours = db::query("select * from cours where selling = 1 and arh is null and offer = 1 ORDER BY ins_dt desc limit 4"); ?>
 				<? while($cours_d = mysqli_fetch_array($cours)): ?>
-					<? $cours_d = array_merge($cours_d, fun::cours_info($cours_d['id'])); ?>
+					<? $cours_d = array_merge($cours_d, fun::cours_info($cours_d['id']) ?: []); ?>
 					<a class="bq2_ci" href="/cours/<?=($cours_d['site']?$cours_d['site']:'item.php?id='.$cours_d['id'])?>">
-						<div class="bq_ci_img"><div class="lazy_img" data-src="/assets/uploads/course/<?=$cours_d['img']?>"></div></div>
+						<div class="bq_ci_img"><div class="lazy_img" data-src="<?=fun::file('course', $cours_d['img'])?>"></div></div>
 						<div class="bq_ci_info">
 							<div class="bq_cih"><?=$cours_d['name_'.$lang]?></div>
 							<? if ($cours_d['offer_'.$lang]): ?> <div class="bq_cif"><?=$cours_d['offer_'.$lang]?></div> <? endif ?>

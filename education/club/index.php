@@ -1,7 +1,7 @@
 <? include "../../config/core_edu.php";
 	
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /user/');
+	if (!$user_id) go('/education/');
 
 	// Курс деректері
 	$sub_id = 1;
@@ -21,7 +21,7 @@
 
 	// 
 	// if ($buy == 0) header('location: /club/');
-	if ($buy == 0) header('location: /');
+	if ($buy == 0) go('/');
 
 	// 
 	$item = db::query("select * from c_sub_item where sub_id = '$sub_id' order by number asc");
@@ -65,7 +65,7 @@
 						<div class="uc_di">
 							<a class="uc_dio <?=(!$item_d['sub_open']?'uc_di_lock':'')?>" <?=(!$item_d['sub_open']?'':'href="item.php?id='.$item_d['id'].'&cat='.$item_d['category_id'].'"')?>>
 								<div class="uc_di_img">
-									<div class="uc_di_imgc lazy_img" data-src="/assets/uploads/course/<?=$item_d['img']?>"></div>
+									<div class="uc_di_imgc lazy_img" data-src="<?=fun::file('course', $item_d['img'])?>"></div>
 									<div class="uc_dip">
 										<? if ($item_d['sub_new']): ?><div class="uc_dipi uc_dipi_new">Жаңа</div><? endif ?>
 										<? if ($item_d['category_id']): ?><div class="uc_dipi"><?=fun::category_name($item_d['category_id'], $lang)?></div><? endif ?>
@@ -99,7 +99,7 @@
 										<? else: ?>
 											<div class="uc_did2">
 												<? $autor = fun::autor($item_d['autor_id']); ?>
-												<div class="uc_did2_i lazy_img" data-src="/assets/uploads/users/<?=$autor['logo']?>"></div>
+												<div class="uc_did2_i lazy_img" data-src="<?=fun::file('users', $autor['logo'])?>"></div>
 												<div class="uc_did2_c">
 													<div><?=$autor['name']?></div>
 													<? if (@$autor['specialist_'.$lang]): ?>

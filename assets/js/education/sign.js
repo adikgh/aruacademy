@@ -59,6 +59,8 @@ $(document).ready(function() {
                   }),
                   success: function(data){
                      if (data == 'yes') location.reload();
+                     else if (data == 'is_admin') mess('Сіз әкімшісіз, adm.' + location.host.replace(/^www\./, '') + ' арқылы кіріңіз')
+                     else if (data == 'not_admin') mess('Бұл жерге тек әкімшілер кіреді, сіз ' + location.host.replace(/^adm\./, '') + ' арқылы кіріңіз')
                      else if (data == 'code') mess('Сізді базадан таптым, бірақ тіркелмегенсіз! <br> <a href="sign_up.php">Тіркелу</a>')
                      else if (data == 'password') {
                         mess('Cіз кілт сөзді қате теріп жатсыз')
@@ -86,6 +88,8 @@ $(document).ready(function() {
                   }),
                   success: function(data){
                      if (data == 'yes') location.reload();
+                     else if (data == 'is_admin') mess('Сіз әкімшісіз, adm.' + location.host.replace(/^www\./, '') + ' арқылы кіріңіз')
+                     else if (data == 'not_admin') mess('Бұл жерге тек әкімшілер кіреді, сіз ' + location.host.replace(/^adm\./, '') + ' арқылы кіріңіз')
                      else if (data == 'code') mess('Сізді базадан таптым, бірақ тіркелмегенсіз! <br> <a href="sign_up_mail.php">Тіркелу</a>')
                      else if (data == 'password') {
                         mess('Cіз кілт сөзді қате теріп жатсыз')

@@ -1,7 +1,7 @@
 <?php include "../../../config/core.php";
 
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /user/sign_in.php');
+	if (!$user_id) go('/user/sign_in.php');
 
 	if ($_GET['type'] == 'club') $cours = db::query("select * from c_sub_item");
 	else $cours = db::query("select * from cours where	home_work = 1");

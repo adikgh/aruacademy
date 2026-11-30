@@ -2,17 +2,18 @@
 
    // 
    if (isset($_GET['id']) || $_GET['id'] != '') {
-      $lesson_id = $_GET['id'];
+      $lesson_id = (int)$_GET['id'];
+      if (!fun::lesson_open($lesson_id, $user_id, $user_right)) go('/education/my/');
       $lesson = db::query("select * from c_lesson where id = '$lesson_id'");
       if (mysqli_num_rows($lesson)) {
          $lesson = mysqli_fetch_assoc($lesson);
          $block_id = $lesson['block_id'];
          $pack_id = fun::pack_block($block_id);
          $pack = fun::pack($pack_id);
-         $cours_id = fun::cours_pack($pack_id);
+         $cours_id = fun::block_cours($block_id);
          $cours = fun::cours($cours_id);
-      } else header('location: /education/my/');
-   } else header('location: /education/my/');
+      } else go('/education/my/');
+   } else go('/education/my/');
 
 
    // 

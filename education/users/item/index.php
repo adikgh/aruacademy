@@ -1,7 +1,7 @@
 <?php include "../../../config/core.php";
 
 	// 
-	if (!$user_id || !$user_right) header('location: /u/sign_in.php');
+	if (!$user_id || !$user_right) go('/education/sign.php');
 
 	// 
 	$user_f = db::query("select * from user where `right` is null order by ins_dt desc limit 50");

@@ -15,7 +15,7 @@
       <div class="utm1_b">
          <div class="utm1_bn"><?=$site_set['utop_nm']?></div>
          <div class="uitemci_ad">
-            <div class="uitemci_ad_i lazy_img" data-src="/assets/uploads/users/<?=$autor['logo']?>"></div>
+            <div class="uitemci_ad_i lazy_img" data-src="<?=fun::file('users', $autor['logo'])?>"></div>
             <div class="uitemci_ad_t">
                <span><?=$cours_d['name_'.$lang]?></span>
                <p><?=$autor['name']?> <?=$autor['surname']?></p>

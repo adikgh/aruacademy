@@ -39,7 +39,7 @@
 
                <div class="blo8_cip ">
                   <div class="blo8_cip_btn">
-                    <a class="btn btn_back" href="/assets/uploads/lesson/ЖАУАПКЕРШІЛІТІ БӨЛУ КЕСТЕСІ.pdf" download>
+                    <a class="btn btn_back" href="https://drive.google.com/file/d/1w5DeTBlu9_evL537bCAB40YRaBsinUk6/view" download>
                         <i class="far fa-cloud-download"></i>
                         <span>Жүктеп алу</span>
                     </a>

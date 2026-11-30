@@ -1,7 +1,7 @@
 <?php include "../../config/core_admin.php";
 
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /admin/');
+	if (!$user_id) go('/admin/');
 
 	// Сайттың баптаулары
 	$menu_name = 'user';

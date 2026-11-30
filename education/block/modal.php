@@ -73,7 +73,7 @@
             <div class="form_im">
                <div class="form_span">Жеке фотоңыз:</div>
                <input type="file" class="user_img file dsp_n" accept=".png, .jpeg, .jpg">
-               <div class="form_im_img user_img_add <?=($user['img']?'form_im_img2':'')?>" <?=($user['img']?'style="background-image: url(/assets/uploads/users/'.$user['img'].')"':'')?> data-txt="Фотоны жаңарту">Құрылғыдан таңдау</div>
+               <div class="form_im_img user_img_add <?=($user['img']?'form_im_img2':'')?>" <?=($user['img']?'style="background-image: url('.fun::file('users', $user['img']).')"':'')?> data-txt="Фотоны жаңарту">Құрылғыдан таңдау</div>
             </div>
 
             <!-- <div class="form_im">

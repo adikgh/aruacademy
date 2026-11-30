@@ -36,7 +36,7 @@
 
 					<a class="bq3_ci" href="/cours/<?=($cours_d['site']?$cours_d['site']:'item.php?id='.$cours_d['id'])?>">
 						<div class="bq_ci_img">
-							<div class="lazy_img" data-src="/assets/uploads/course/<?=$cours_d['img']?>"></div>
+							<div class="lazy_img" data-src="<?=fun::file('course', $cours_d['img'])?>"></div>
 						</div>
 						<div class="bq_ci_info">
 							<? if ($menu_name == 'project'): ?> <div class="bq_cit"><?=fun::category_name($cours_d['category_id'], $lang)?></div> <? endif ?>

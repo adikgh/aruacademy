@@ -27,7 +27,7 @@
 									<? $c_sub_item = db::query("select distinct(autor_id) from c_sub_item where autor_id is not null limit 3"); ?>
 									<? while ($c_sub_item_d = mysqli_fetch_assoc($c_sub_item)): ?>
 										<? $autor_id = $c_sub_item_d['autor_id']?>
-										<? $autor = db::query("select * from u_autor where id = '$autor_id'"); ?>
+										<? $autor = db::query("select * from user_autor where id = '$autor_id'"); ?>
 										<? $autor = mysqli_fetch_assoc($autor); ?>
 										<div class="uitem_ifcmi lazy_img" data-src="/assets/img/users/<?=$autor['logo']?>"></div>
 									<? endwhile ?>

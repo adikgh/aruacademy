@@ -5,14 +5,14 @@
 		$pack_id = $_GET['id'];
 		$pack = db::query("select * from cours_pack where id = '$pack_id'");
 		if (mysqli_num_rows($pack)) {
-         if ($user_right != 1) header('location: /cours/item/pack/?id='.$pack_id);
+         if ($user_right != 1) go('/cours/item/pack/?id='.$pack_id);
          $pack = mysqli_fetch_assoc($pack);
 			$cours = fun::cours($pack['cours_id']);
          $cours_id = $cours['id'];
 			$category = fun::category($cours['category_id']);
 
-		} else { header('location: /u/c/'); }
-	} else { header('location: /u/c/'); }
+		} else { go('/education/'); }
+	} else { go('/education/'); }
 
 
 

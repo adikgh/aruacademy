@@ -1,12 +1,12 @@
 <? include "../../../config/core_admin.php";
 	
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /admin/');
+	if (!$user_id) go('/admin/');
 
    // 
 	$work_id = $_GET['id'];
    $work_d = fun::work_d($work_id);
-   if (!$work_d) header('location: /admin/works/');
+   if (!$work_d) go('/admin/works/');
    
    $user_pd = fun::user($work_d['user_id']);
    $udb_view = db::query("UPDATE `home_work` SET `view_a` = 1 where id = '$work_id'");

@@ -1,21 +1,22 @@
 <?php include "../../../../config/core_edu.php";
 
    // 
-   if (!$user_id) header('location: /education/');
+   if (!$user_id) go('/education/');
 
    // 
    if (isset($_GET['id']) || $_GET['id'] != '') {
-      $lesson_id = $_GET['id'];
+      $lesson_id = (int)$_GET['id'];
+      if (!fun::lesson_open($lesson_id, $user_id, $user_right)) go('/education/my/');
       $lesson = db::query("select * from c_lesson where id = '$lesson_id'");
       if (mysqli_num_rows($lesson)) {
          $lesson = mysqli_fetch_assoc($lesson);
          $block_id = $lesson['block_id'];
          $pack_id = fun::pack_block($block_id);
          $pack = fun::pack($pack_id);
-         $cours_id = fun::cours_pack($pack_id);
+         $cours_id = fun::block_cours($block_id);
          $cours = fun::cours($cours_id);
-      } else header('location: /education/my/');
-   } else header('location: /education/my/');
+      } else go('/education/my/');
+   } else go('/education/my/');
 
 
    // site setting
@@ -44,7 +45,7 @@
                   if (mysqli_num_rows($test)) $test_d = mysqli_fetch_array($test);
                ?>
                <div class="bq_ci_img">
-                  <div class="lazy_img" data-src="/assets/uploads/course/IMG_0591.jpg"></div>
+                  <div class="lazy_img" data-src="https://lh3.googleusercontent.com/d/1e4ED9ziqgtRCg4OJdWik4AKgV2kMMCkL=w1600"></div>
                </div>
                <div class="tks_f">
                   <div class="tks_h">Қорқыныш деңгейін анықтайтын тест</div>
@@ -66,7 +67,7 @@
             <a class="tks_i" href="i2.php?id=<?=$lesson_id?>">
                <? $home_work = db::query("select * from home_work where lesson_id = '$lesson_id' and user_id = $user_id"); ?>
                <div class="bq_ci_img">
-                  <div class="lazy_img" data-src="/assets/uploads/course/IMG_0521.jpg"></div>
+                  <div class="lazy_img" data-src="https://lh3.googleusercontent.com/d/1ZZRTHCj-Bw_rp1q9ELTPALAEGONVJmQx=w1600"></div>
                </div>
                <div class="tks_f">
                   <div class="tks_h">4 жасқа дейінгі баланың даму деңгейін анықтайтын тест</div>
@@ -93,7 +94,7 @@
                ?>
 
                <div class="bq_ci_img">
-                  <div class="lazy_img" data-src="/assets/uploads/course/IMG_0413.jpg"></div>
+                  <div class="lazy_img" data-src="https://lh3.googleusercontent.com/d/1LU1GC9Hsgec1vzhI5NLLppZnRVRATYhl=w1600"></div>
                </div>
                <div class="tks_f">
                   <div class="tks_h">5-10 жасқа дейінгі балалардың дамуын бағалау үшін ата-аналарға арналған тест</div>
@@ -115,7 +116,7 @@
             <a class="tks_i" href="i4/?id=<?=$lesson_id?>">
                <?php $home_work = db::query("select * from home_work where lesson_id = '$lesson_id' and user_id = $user_id"); ?>
                <div class="bq_ci_img">
-                  <div class="lazy_img" data-src="/assets/uploads/course/IMG_0572.jpg"></div>
+                  <div class="lazy_img" data-src="https://lh3.googleusercontent.com/d/1tMT7OPWryvswcN0YxNkmp0PWj89BT98g=w1600"></div>
                </div>
                <div class="tks_f">
                   <div class="tks_h">Баланың эмоциональдық, әлеуметтік жағдайын анықтауға арналған анкете</div>

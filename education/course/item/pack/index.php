@@ -1,7 +1,7 @@
 <?php include "../../../../config/core.php";
 
    // 
-   if (!$user_id) header('location: /user/');
+   if (!$user_id) go('/education/');
 
    // 
    if (isset($_GET['id']) || $_GET['id'] != '') {
@@ -13,8 +13,8 @@
          $cours_id = $cours['id'];
          $category = fun::category($cours['category_id']);
          
-      } else header('location: /user/cours/');
-   } else header('location: /user/cours/');
+      } else go('/education/my/');
+   } else go('/education/my/');
 
 
    // site setting

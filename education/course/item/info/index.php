@@ -1,7 +1,7 @@
 <?php include "../../../../config/core.php";
 	
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /user/');
+	if (!$user_id) go('/education/');
 
 	// Курс деректері
 	if (isset($_GET['id']) || $_GET['id'] != '') {
@@ -16,8 +16,8 @@
 
          $price = fun::cours_price_min($cours_id);
 			
-		} else header('location: /user/cours/');
-	} else header('location: /user/cours/');
+		} else go('/education/my/');
+	} else go('/education/my/');
 
    // Жазылымды тексеру
 	if (!$user_right) {

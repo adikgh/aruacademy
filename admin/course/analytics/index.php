@@ -1,7 +1,7 @@
 <?php include "../../../config/core.php";
 	
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /user/');
+	if (!$user_id) go('/user/');
 
 	// Курс деректері
 	if (isset($_GET['id']) || $_GET['id'] != '') {
@@ -21,8 +21,8 @@
 				$pack = db::query("select * from c_pack where id = '$pack_id'");
 			} else { $sub_i = 0; }
 			
-		} else { header('location: /user/cours/'); }
-	} else { header('location: /user/cours/'); }
+		} else { go('/user/cours/'); }
+	} else { go('/user/cours/'); }
 	
 	
 	// Сайттың баптаулары

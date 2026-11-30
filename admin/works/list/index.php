@@ -1,12 +1,12 @@
 <? include "../../../config/core_admin.php";
 	
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /admin/');
+	if (!$user_id) go('/admin/');
 	
 	// Курс деректері
 	$cours_id = $_GET['cours_id'];
 	$cours_d = fun::cours($cours_id);
-	if (!$cours_d) header('location: /admin/works/');
+	if (!$cours_d) go('/admin/works/');
 	
 	// Пакетті тексеру
 	$pack_id = $_GET['pack_id'];
@@ -28,7 +28,7 @@
 	$page = 1; if ($_GET['page'] && is_int(intval($_GET['page']))) $page = $_GET['page'];
 	$page_age = 50;
 	$page_all = ceil($page_result / $page_age);
-	if ($page > $page_all) $page = $page_all;
+	$page = max(1, min((int)$page, $page_all));
 	$page_start = ($page - 1) * $page_age;
 	$number = $page_start;
 

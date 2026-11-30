@@ -1,5 +1,9 @@
 <? include "../../../config/core_edu.php";
 
+	// admin only
+	if (!$user_right) { http_response_code(403); exit('403'); }
+
+
 
    // time
 	$ins_dt = $datetime;

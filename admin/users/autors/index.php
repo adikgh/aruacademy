@@ -1,9 +1,9 @@
 <?php include "../../../config/core.php";
 
 	// 
-	if (!$user_id || !$user_right) header('location: /u/sign_in.php');
+	if (!$user_id || !$user_right) go('/u/sign_in.php');
 
-	$autor = db::query("select * from u_autor");
+	$autor = db::query("select * from user_autor");
 
 	// site setting
 	$menu_name = 'autors';

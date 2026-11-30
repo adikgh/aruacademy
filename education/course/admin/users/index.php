@@ -1,7 +1,7 @@
 <? include "../../../../config/core_edu.php";
 	
 	// Қолданушыны тексеру
-	if (!$user_right) header('location: /education/');
+	if (!$user_right) go('/education/');
 
 
 	// Курс деректері
@@ -16,8 +16,8 @@
 			$home_work = fun::cours_work($cours_id);
 
 			// if ($course_d['info']) $course_d = array_merge($course_d, fun::course_info($course_d['id']));
-		} else header('location: /education/');
-	} else header('location: /education/');
+		} else go('/education/');
+	} else go('/education/');
 
 
 	// filter user all
@@ -73,15 +73,15 @@
 						<div class="menu_c ucours_tma">
 							<a class="menu_ci" href="/admin/products/all/?sort=1">
 								<div class="menu_cin"><i class="fal fa-circle"></i></div>
-								<div class="menu_cih">по дата создание</div>
+								<div class="menu_cih">қосылған күні бойынша</div>
 							</a>
 							<a class="menu_ci" href="/admin/products/all/?sort=1">
 								<div class="menu_cin"><i class="fal fa-circle"></i></div>
-								<div class="menu_cih">по названием</div>
+								<div class="menu_cih">атауы бойынша</div>
 							</a>
 							<a class="menu_ci" href="/admin/products/all/?sort=1">
 								<div class="menu_cin"><i class="fal fa-circle"></i></div>
-								<div class="menu_cih">по ценам</div>
+								<div class="menu_cih">бағасы бойынша</div>
 							</a>
 						</div>
 					</div>
@@ -143,8 +143,8 @@
 											<div class="form_im_toggle_btn <?=($buy_d['off']?'':'form_im_toggle_act')?> sub_buy_off" data-id="<?=$buy_d['id']?>"></div>
 										</div>
 									</div>
-									<a class="uc_uiln" href="/user/admin/users/item/?id=<?=$user_d['id']?>">
-										<div class="uc_ui_icon lazy_img" data-src="/assets/uploads/users/<?=$user_d['img']?>"><?=($user_d['img']!=null?'':'<i class="fal fa-user"></i>')?></div>
+									<a class="uc_uiln">
+										<div class="uc_ui_icon <?=($user_d['img']?'lazy_img':'')?>" data-src="<?=fun::file('users', $user_d['img'])?>"><?=($user_d['img']!=null?'':'<i class="fal fa-user"></i>')?></div>
 										<div class="uc_uinu">
 											<div class="uc_ui_name"><?=$user_d['name']?> <?=$user_d['surname']?></div>
 											<div class="uc_ui_phone"><?=($user_d['phone'] != null?$user_d['phone']:$user_d['mail'])?></div>

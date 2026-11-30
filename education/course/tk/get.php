@@ -1,5 +1,9 @@
 <?php include "../../../config/core_edu.php";
 
+	// signed in only
+	if (!$user_id) { http_response_code(403); exit('403'); }
+
+
 	// 
 	if(isset($_GET['test_answer_tk1'])) {
 

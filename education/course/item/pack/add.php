@@ -15,9 +15,9 @@
 				$sub = db::query("select * from cours_sub where cours_id = '$cours_id' and user_id = '$user_id'");
 				if (mysqli_num_rows($sub) == 1) $sub_i = mysqli_fetch_array($sub); else $sub_i = 0;
 				
-			} else { header('location: /u/c/'); }
-		} else { header('location: /u/c/'); }
-	} else { header('location: /u/'); }
+			} else { go('/education/'); }
+		} else { go('/education/'); }
+	} else { go('/education/'); }
 
 	
 	// Беттің баптаулары

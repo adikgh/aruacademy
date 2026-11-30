@@ -1,17 +1,18 @@
 <?php include "../../../config/core_edu.php";
 
-   if (!$user_id) header('location: /education/');
+   if (!$user_id) go('/education/');
 
    // 
    if (isset($_GET['id']) || $_GET['id'] != '') {
-      $lesson_id = $_GET['id'];
+      $lesson_id = (int)$_GET['id'];
+      if (!fun::lesson_open($lesson_id, $user_id, $user_right)) go('/education/my/');
       $lesson = db::query("select * from c_lesson where id = '$lesson_id'");
       if (mysqli_num_rows($lesson)) {
          $lesson_d = mysqli_fetch_assoc($lesson);
          $block_id = $lesson_d['block_id'];
          $pack_id = fun::pack_block($block_id);
          $pack = fun::pack($pack_id);
-         $cours_id = fun::cours_pack($pack_id);
+         $cours_id = fun::block_cours($block_id);
 
          $cours_d = fun::cours($cours_id);
          if ($pack['private_link']) {
@@ -39,8 +40,8 @@
             $sub_info_d['lesson_stage'] = 1;
          }
 
-      } else header('location: /education/');
-   } else header('location: /education/');
+      } else go('/education/');
+   } else go('/education/');
 
 
    // site setting
@@ -61,7 +62,7 @@
          <div class="nvg">
             <div class="nvg_c">
                <div class="nvg_bk clc_back"><i class="fal fa-long-arrow-left"></i></div>
-               <a class="nvg_i" href="/education/my">Курсы</a>
+               <a class="nvg_i" href="/education/my">Курстар</a>
                <a class="nvg_i" href="/education/course/?id=<?=$cours_id?>"><?=$cours_d['name_kz']?></a>
                <span><?=$site_set['utop_nm']?></span>
             </div>

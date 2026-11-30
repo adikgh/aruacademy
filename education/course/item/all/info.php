@@ -13,11 +13,11 @@
 				$pack = db::query("select * from cours_pack where cours_id = '$cours_id'");
 				
 				$sub = db::query("select * from cours_sub where cours_id = '$cours_id' and user_id = '$user_id'");
-				if (mysqli_num_rows($sub) == 0 && $user_right != 1) header('location: /cours/item/?id='.$cours_id);
+				if (mysqli_num_rows($sub) == 0 && $user_right != 1) go('/cours/item/?id='.$cours_id);
 				
-			} else { header('location: /user/cours/'); }
-		} else { header('location: /user/cours/'); }
-	} else { header('location: /user/sign_in.php'); }
+			} else { go('/education/my/'); }
+		} else { go('/education/my/'); }
+	} else { go('/education/sign.php'); }
 	
 	// site setting
 	$menu_name = 'item';

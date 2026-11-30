@@ -1,7 +1,7 @@
 <? include "../../config/core_edu.php";
 	
 	// 
-	if (!$user_id) header('location: /user/');
+	if (!$user_id) go('/education/');
 
 	if (isset($_GET['id']) || $_GET['id'] != '') {
 		$cours_id = $_GET['id'];
@@ -16,8 +16,8 @@
 			$sub = db::query("select * from c_sub where cours_id = '$cours_id' and user_id = '$user_id'");
 			$ques = db::query("select * from ques where cours_id = '$cours_id' order by ins_dt desc");
 			
-		} else { header('location: /user/cours/'); }
-	} else { header('location: /user/cours/'); }
+		} else { go('/education/my/'); }
+	} else { go('/education/my/'); }
 	
 
 	// site setting

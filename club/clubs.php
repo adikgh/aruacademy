@@ -115,7 +115,7 @@
                <div class="head_c head_c1"><h3>Мамандар:</h3></div>
                <div class="cr2_c">
 
-                  <?php $word = db::query("select * from u_autor"); ?>
+                  <?php $word = db::query("select * from user_autor"); ?>
                   <?php while ($word_d = mysqli_fetch_assoc($word)): ?>								
                      <div class="cr2_ci">
                         <div class="cr2_ci_img lazy_img" data-src="/assets/img/users/<?=$word_d['logo']?>"></div>
@@ -202,7 +202,7 @@
                      <div class="cr3_crh">Ару Сағи</div>
                      <div class="cr3_crl">
                         <?php $autor_id = $sub_d['autor_id']; ?>
-                        <?php $autor_i = db::query("select * from u_autor_info where user_id = 4"); ?>
+                        <?php $autor_i = db::query("select * from user_autor_info where user_id = 4"); ?>
                         <?php while ($autor_id = mysqli_fetch_assoc($autor_i)): ?>
                            <div class="cr3_crli"><?=$autor_id['txt']?></div>
                         <?php endwhile ?>

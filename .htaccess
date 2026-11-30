@@ -1,2 +1,6 @@
 AddDefaultCharset utf-8
-ErrorDocument 404 /
+ErrorDocument 404 /404.php
+
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^assets/uploads/(course|lesson|review|users)/ /drive.php [L]

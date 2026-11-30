@@ -3,6 +3,8 @@
     require 'db.php';
     require 'fun.php';
     require 't.php';
+    require 'host.php';
+    host_public();
     require 'var.php';
 
     class core {

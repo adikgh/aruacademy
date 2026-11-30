@@ -1,7 +1,7 @@
 <?php include "../../../config/core.php";
 	
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /user/');
+	if (!$user_id) go('/user/');
 
    // 
 	// $work_id = $_GET['work_id'];

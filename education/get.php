@@ -7,7 +7,8 @@
 		$user = db::query("SELECT * FROM user WHERE phone = '$phone'");
 		if (mysqli_num_rows($user)) {
 			$user_d = mysqli_fetch_assoc($user);
-			if ($password == $user_d['password']) {
+			if ($password == $user_d['password'] && !host_allows($user_d['right'])) echo $is_adm ? 'not_admin' : 'is_admin';
+			else if ($password == $user_d['password']) {
 				$_SESSION['uph'] = $phone;
 				setcookie('uph', $phone, time() + 3600*24*30, '/');
 				$_SESSION['ups'] = $password;
@@ -26,7 +27,8 @@
 		$user = db::query("SELECT * FROM user WHERE mail = '$mail'");
 		if (mysqli_num_rows($user)) {
 			$user_d = mysqli_fetch_assoc($user);
-			if ($password == $user_d['password']) {
+			if ($password == $user_d['password'] && !host_allows($user_d['right'])) echo $is_adm ? 'not_admin' : 'is_admin';
+			else if ($password == $user_d['password']) {
 				$_SESSION['upm'] = $mail;
 				setcookie('upm', $mail, time() + 3600*24*30, '/');
 				$_SESSION['ups'] = $password;
@@ -451,8 +453,9 @@
 
 	// 
 	if(isset($_GET['add_user_img'])) {
+		require_once __DIR__.'/../config/drive.php';
 		$path = '../assets/uploads/users/';
-		$allow = array();
+		$allow = array('jpg', 'jpeg', 'png', 'webp');
 		$deny = array(
 			'phtml', 'php', 'php3', 'php4', 'php5', 'php6', 'php7', 'phps', 'cgi', 'pl', 'asp', 
 			'aspx', 'shtml', 'shtm', 'htaccess', 'htpasswd', 'ini', 'log', 'sh', 'js', 'html', 
@@ -477,7 +480,7 @@
 				elseif (!empty($allow) && !in_array(strtolower($parts['extension']), $allow)) $error = 'Файлды жүктей алмады';
 				elseif (!empty($deny) && in_array(strtolower($parts['extension']), $deny)) $error = 'Файлды жүктей алмады';
 				else {
-					if (move_uploaded_file($file['tmp_name'], $path . $name)) $success = '<p style="color: green">Файл «' . $name . '» успешно загружен.</p>';
+					if (drive_save($file['tmp_name'], $path . $name)) $success = '<p style="color: green">Файл «' . $name . '» успешно загружен.</p>';
 					else $error = 'Файлды жүктей алмады';
 				}
 			}

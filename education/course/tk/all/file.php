@@ -8,8 +8,8 @@
          </div>
       </div>
       <div class="lsb_i3">
-         <a class="btn btn_cl" href="/assets/uploads/lesson/<?=$sql['txt']?>" target="_blank"><i class="fal fa-folder-open"></i><span>Ашу</span></a>
-         <a class="btn btn_cl" href="/assets/uploads/lesson/<?=$sql['txt']?>" download><i class="fal fa-cloud-download"></i><span>Жүктеп алу</span></a>
+         <a class="btn btn_cl" href="<?=fun::file('lesson', $sql['txt'])?>" target="_blank"><i class="fal fa-folder-open"></i><span>Ашу</span></a>
+         <a class="btn btn_cl" href="<?=fun::file('lesson', $sql['txt'])?>" download><i class="fal fa-cloud-download"></i><span>Жүктеп алу</span></a>
       </div>
    </div>
 </div>

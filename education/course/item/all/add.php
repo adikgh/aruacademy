@@ -1,7 +1,7 @@
 <?php include "../../../config/core.php";
 	
 	// Қолданушыны тексеру
-	if (!$user_id || !$user_right) header('location: /u/');
+	if (!$user_id || !$user_right) go('/education/');
 	
 	// Беттің баптаулары
 	$menu_name = 'item_add';

@@ -1,10 +1,10 @@
 <div class="nvg">
    <div class="nvg_c">
       <div class="nvg_bk clc_back"><i class="fal fa-long-arrow-left"></i></div>
-      <a class="nvg_i" href="/admin/">Курсы</a>
+      <a class="nvg_i" href="/education/my/list.php">Курстар</a>
       <? if ($pod_menu_name == 'main'): ?> <span><?=$site_set['utop_nm']?></span>
       <? else: ?>
-         <a class="nvg_i" href="/admin/course/?id=<?=$cours_id?>"><?=$cours_d['name_kz']?></a>
+         <a class="nvg_i" href="/education/course/admin/?id=<?=$cours_id?>"><?=$cours_d['name_kz']?></a>
          <span><?=$site_set['utop_nm']?></span>
       <? endif ?>
    </div>
@@ -26,17 +26,17 @@
             <span>Анкета</span>
          </a>
       <? endif ?>
-      <div class="uitemc_umi cours_copy_pop">
+      <div class="uitemc_umi cours_copy_pop dsp_n">
          <div><i class="fal fa-copy"></i></div>
          <span>Көшіру</span>
       </div>
-      <div class="uitemc_umi cours_edit_pop">
+      <a class="uitemc_umi" href="/education/course/admin/edit.php?id=<?=$cours_id?>">
          <div><i class="fal fa-pen"></i></div>
          <span>Өңдеу</span>
-      </div>
-      <div class="uitemc_umi <?=($pod_menu_name=='setting'?'uitemc_umi_act':'')?>">
+      </a>
+      <div class="uitemc_umi cours_arh dsp_n" data-id="<?=$cours_id?>">
          <div><i class="fal fa-archive"></i></div>
-         <span>Архивке салу</span>
+         <span><?=($cours_d['arh']?'Архивтен шығару':'Архивке салу')?></span>
       </div>
       <? if (!$cours_d['setting']): ?>
          <!-- <a class="uitemc_umi <?=($pod_menu_name=='analytics'?'uitemc_umi_act':'')?>" href="/admin/cours/item/analytics/?id=<?=$cours_id?>">

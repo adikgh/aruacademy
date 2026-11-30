@@ -1,7 +1,7 @@
 <?php include "../../../config/core_edu.php";
 
    // 
-   if (!$user_id) header('location: /education/');
+   if (!$user_id) go('/education/');
 
    // 
    if (isset($_GET['id']) || $_GET['id'] != '') {
@@ -14,11 +14,11 @@
          $pack = fun::pack($pack_id);
          $cours_id = fun::cours_pack($pack_id);
          $cours = fun::cours($cours_id);
-      } else header('location: /education/my/');
-   } else header('location: /education/my/');
+      } else go('/education/my/');
+   } else go('/education/my/');
 
    $tk_test = db::query("select * from tk_test_b where user_id = '$user_id' and end_dt is not null");
-   if (!mysqli_num_rows($tk_test)) header('location: /education/course/tk/item331.php?id='.$lesson_id);
+   if (!mysqli_num_rows($tk_test)) go('/education/course/tk/item331.php?id='.$lesson_id);
 
 
    // site setting

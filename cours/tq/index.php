@@ -19,8 +19,8 @@
 	$site_set['swiper'] = true;
 
 	$san = rand(0, 1);
-	$whatsapp = ['77776779777', '77476267492'];
-	$whatsapp2 = ['77776779777', '77476267492'];
+	$whatsapp = '77776779777';
+	$whatsapp2 = '77776779777';
 ?>
 <? include "../../block/header.php"; ?>
 
@@ -234,10 +234,7 @@
 									<? endif ?>
 
 									<div class="bq_cib">
-										<div class="btn btn_ukl">Қатысамын</div>
-										<? if ($pack_date['installment']): ?>
-											<a class="btn btn_red_cl" href="https://wa.me/<?=$whatsapp[$san]?>" target="_blank">Бөліп төлеймін</a>
-										<? endif ?>
+										<a href="https://wa.me/<?=$whatsapp?>" target="_blank" class="btn ">Қатысамын</a>
 									</div>
 
 								</div>
@@ -259,34 +256,34 @@
 						<div class="swiper blo7_Swiper">
 							<div class="swiper-wrapper">
 								<div class="swiper-slide">
-									<div class="lz_o7 lz_o8" data-src="/assets/uploads/review/4k-2.jpeg"></div>
+									<div class="lz_o7 lz_o8" data-src="https://lh3.googleusercontent.com/d/18kHfhP_GR7p6lQwn3LWZ3QIBKQ8TA-dJ=w1600"></div>
 								</div>
 								<div class="swiper-slide">
-									<div class="lz_o7 lz_o8" data-src="/assets/uploads/review/4k-3.jpeg"></div>
+									<div class="lz_o7 lz_o8" data-src="https://lh3.googleusercontent.com/d/1l028SC44_ZiXiwBhzqaKOuM8pWUB-OV3=w1600"></div>
 								</div>
 								<div class="swiper-slide">
-									<div class="lz_o7 lz_o8" data-src="/assets/uploads/review/4k-4.jpeg"></div>
+									<div class="lz_o7 lz_o8" data-src="https://lh3.googleusercontent.com/d/1QvhjRHEPeyBy0WwSsrdhvNmgd0KHsyg9=w1600"></div>
 								</div>
 								<div class="swiper-slide">
-									<div class="lz_o7 lz_o8" data-src="/assets/uploads/review/4k-5.jpeg"></div>
+									<div class="lz_o7 lz_o8" data-src="https://lh3.googleusercontent.com/d/1FfsAxVG45U2wF-b0ByD6jzoJ_CYW2pS7=w1600"></div>
 								</div>
 								<div class="swiper-slide">
-									<div class="lz_o7 lz_o8" data-src="/assets/uploads/review/4k-6.jpeg"></div>
+									<div class="lz_o7 lz_o8" data-src="https://lh3.googleusercontent.com/d/1Tmarg_cDPKN6pVINhh_QRpj26XoL4riC=w1600"></div>
 								</div>
 								<div class="swiper-slide">
-									<div class="lz_o7 lz_o8" data-src="/assets/uploads/review/4k-7.jpeg"></div>
+									<div class="lz_o7 lz_o8" data-src="https://lh3.googleusercontent.com/d/1RMjE-dC3UyQ4fO8hoBpTundoNb73MJqr=w1600"></div>
 								</div>
 								<div class="swiper-slide">
-									<div class="lz_o7 lz_o8" data-src="/assets/uploads/review/4k-8.jpeg"></div>
+									<div class="lz_o7 lz_o8" data-src="https://lh3.googleusercontent.com/d/1s9sj1Jf5cQWTKBocclP7V9NpqkhL42da=w1600"></div>
 								</div>
 								<div class="swiper-slide">
-									<div class="lz_o7 lz_o8" data-src="/assets/uploads/review/4k-9.jpeg"></div>
+									<div class="lz_o7 lz_o8" data-src="https://lh3.googleusercontent.com/d/1weN85W1uDMzrcImdAgHrVgvsSpdpwu69=w1600"></div>
 								</div>
 								<div class="swiper-slide">
-									<div class="lz_o7 lz_o8" data-src="/assets/uploads/review/4k-10.jpeg"></div>
+									<div class="lz_o7 lz_o8" data-src="https://lh3.googleusercontent.com/d/1WnrghgEn0GHVtuV7-IfONpObInDQKS-T=w1600"></div>
 								</div>
 								<div class="swiper-slide">
-									<div class="lz_o7 lz_o8" data-src="/assets/uploads/review/4k-11.jpeg"></div>
+									<div class="lz_o7 lz_o8" data-src="https://lh3.googleusercontent.com/d/1DSCz81nOmTHyAFDFR_qXHlnEE48TQwPI=w1600"></div>
 								</div>
 							
 							</div>
@@ -300,5 +297,3 @@
 	</div>
 	
 <? include "../../block/footer.php"; ?>
-
-	<? include "../block/oko.php"; ?>

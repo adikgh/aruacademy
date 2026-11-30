@@ -1,7 +1,7 @@
 <? include "../../config/core_admin.php";
 
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /admin/');
+	if (!$user_id) go('/admin/');
 
 	// Сайттың баптаулары
 	$menu_name = 'works';
@@ -49,7 +49,7 @@
 								<a class="uc_uil" href="list/?cours_id=<?=$cours_d['id']?>">
 									<div class="uc_ui_number"><?=$number?></div>
 									<div class="uc_uiln" >
-										<div class="uc_ui_img lazy_img" data-src="/assets/uploads/course/<?=$cours_d['img']?>">
+										<div class="uc_ui_img lazy_img" data-src="<?=fun::file('course', $cours_d['img'])?>">
 											<?=($cours_d['img']!=null?'':'<i class="fal fa-user"></i>')?>
 										</div>
 										<div class="uc_ui_name"><?=$cours_d['name_'.$lang]?></div>

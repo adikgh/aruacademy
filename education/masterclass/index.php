@@ -1,7 +1,7 @@
 <? include "../../config/core_edu.php";
 
    // 
-   if (!$user_id) header('location: /education/');
+   if (!$user_id) go('/education/');
 
    if (isset($_GET['id']) || $_GET['id'] != '') {
       $mc_id = $_GET['id'];
@@ -11,8 +11,8 @@
          $mc_d = mysqli_fetch_assoc($mc);
          $autor = fun::autor($mc_d['autor_id']);
 
-      } else header('location: /education/my/');
-   } else header('location: /education/my/');
+      } else go('/education/my/');
+   } else go('/education/my/');
 
 
    // site setting

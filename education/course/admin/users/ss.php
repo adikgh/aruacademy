@@ -5,7 +5,7 @@
     $page = 1; 
     $page_age = 50;
     $page_all = ceil(50 / $page_age);
-    if ($page > $page_all) $page = $page_all;
+    $page = max(1, min((int)$page, $page_all));
     $page_start = ($page - 1) * $page_age;
     $number = $page_start;
 

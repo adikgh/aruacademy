@@ -1,7 +1,7 @@
 <?php include "../../config/core_edu.php";
 
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /user/sign_in.php');
+	if (!$user_id) go('/education/sign.php');
 
 
 	// 

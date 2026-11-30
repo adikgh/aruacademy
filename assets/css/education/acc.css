@@ -6,9 +6,8 @@
 .up{
 	position: relative;
 	width: 100%;
-	display: none;
 }
-@media(max-width:768px){.up{display:block}}
+@media(min-width:769px){.up{max-width:560px;margin:0 auto;padding:100px 0 40px}.up_top::after{display:none}}
 
 .up_top{
 	position: relative;

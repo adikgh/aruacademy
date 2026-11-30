@@ -1,3 +1,19 @@
+<? if ($user_right && $site_set['header']): ?>
+	<aside class="aside">
+		<a class="aside_l" href="/education/"><?=$site['name']?></a>
+		<nav class="aside_n">
+			<? foreach (['list' => ['Курстар', 'my/list.php', 'graduation-cap'], 'club' => ['Клуб', 'club/admin/users/', 'users-class'], 'users' => ['Қолданушылар', 'users/', 'users'], 'acc' => ['Профиль', 'acc/', 'user']] as $k => $m): ?>
+				<a class="aside_i <?=($menu_name==$k || ($k=='list' && in_array($menu_name, ['item', 'lesson']))?'aside_act':'')?>" href="/education/<?=$m[1]?>"><i class="far fa-<?=$m[2]?>"></i><span><?=$m[0]?></span></a>
+			<? endforeach ?>
+		</nav>
+		<div class="aside_u">
+			<button type="button" class="aside_i user_edit_pop"><i class="far fa-user-edit"></i><span><?=htmlspecialchars($user['name'])?></span></button>
+			<button type="button" class="aside_i user_ph_pop"><i class="far fa-mobile"></i><span>Телефон номерім</span></button>
+			<a class="aside_i" href="/education/exit.php"><i class="far fa-sign-out"></i><span>Шығу</span></a>
+		</div>
+	</aside>
+<? endif ?>
+
 <? if ($site_set['header']): ?>
 	<div class="header <?=($site_set['mheader']!='false'?'':'mheader_none')?>">
 		<div class="bl_c">
@@ -21,7 +37,7 @@
 						<div class="menu_bars cuserc menu_bars_clc">
 							<div class="cuser_c"><?=$user['name']?> <?=($user['surname']?substr($user['surname'],0,1).'.':'')?></div>
 							<div class="cuser_i">
-								<div class="lazy_img" data-src="/assets/uploads/users/<?=$user['img']?>"><?=($user['img']?'':'<i class="fal fa-user"></i>')?></div>
+								<div class="cuser_img <?=($user['img']?'lazy_img':'')?>" data-src="<?=fun::file('users', $user['img'])?>"><?=($user['img']?'':'<i class="fal fa-user"></i>')?></div>
 							</div>
 						</div>
 						<div class="menu_c">
@@ -65,9 +81,9 @@
 					<i class="far fa-users-class"></i>
 					<span>клуб</span>
 				</a>
-				<div class="pmenu_i pmenu_ibtn">
+				<a class="pmenu_i pmenu_ibtn" href="/education/course/admin/edit.php" aria-label="Курс қосу">
 					<i class="far fa-plus"></i>
-				</div>
+				</a>
 				<a class="pmenu_i <?=($menu_name=='users'?'pmenu_i_act':'')?>" href="/education/users/">
 					<i class="far fa-users"></i>
 					<span>қыздар</span>
@@ -94,7 +110,7 @@
 			<h4 class="uhead_c"><?=$site_set['utop_nm']?></h4>
 			<a href="/education/acc/">
 				<div class="cuser_i">
-					<div class="lazy_img" data-src="/assets/uploads/users/<?=$user['img']?>"><?=($user['img']?'':'<i class="fal fa-user"></i>')?></div>
+					<div class="cuser_img <?=($user['img']?'lazy_img':'')?>" data-src="<?=fun::file('users', $user['img'])?>"><?=($user['img']?'':'<i class="fal fa-user"></i>')?></div>
 				</div>
 			</a>
 		</div>

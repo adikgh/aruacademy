@@ -1,0 +1,4 @@
+# config files are included by PHP, only send.php is called from the browser
+<FilesMatch "^(?!send\.php$)">
+	Require all denied
+</FilesMatch>

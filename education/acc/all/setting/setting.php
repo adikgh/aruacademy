@@ -1,7 +1,7 @@
 <?php include "../config/core.php";
 
 	// 
-	if (!$user_id) header('location: /u/sign_in.php');
+	if (!$user_id) go('/education/sign.php');
 
 	// site setting
 	$menu_name = 'setting';

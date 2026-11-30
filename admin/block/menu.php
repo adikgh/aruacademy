@@ -76,7 +76,7 @@
 			</div>
 			<div class="ub1_lx">
 				<div class="ub1_lt" href="/admin/" data-title="<?=$user['name']?> <?=($user['surname']?substr($user['surname'],0,1).'.':'')?>">
-					<div class="ub1_lti lazy_img" data-src="/assets/uploads/users/<?=$user['img']?>"><? if (!$user['img']): ?><i class="fal fa-user"></i><? endif ?></div>
+					<div class="ub1_lti lazy_img" data-src="<?=fun::file('users', $user['img'])?>"><? if (!$user['img']): ?><i class="fal fa-user"></i><? endif ?></div>
 					<div class="ub1_ltf"><?=$user['name']?> <?=($user['surname']?substr($user['surname'],0,1).'.':'')?></div>
 					<div class="ub1_ltic"><i class="fal fa-ellipsis-v"></i></div>
 				</div>

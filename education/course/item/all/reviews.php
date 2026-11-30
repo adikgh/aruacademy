@@ -15,9 +15,9 @@
 				$sub = db::query("select * from c_sub where cours_id = '$cours_id' and user_id = '$user_id'");
 				$review = db::query("select * from review where cours_id = '$cours_id' order by ins_dt desc");
 				
-			} else { header('location: /u/c/'); }
-		} else { header('location: /u/c/'); }
-	} else { header('location: /u/sign_in.php'); }
+			} else { go('/education/'); }
+		} else { go('/education/'); }
+	} else { go('/education/sign.php'); }
 	
 
 	// site setting

@@ -1,7 +1,7 @@
 <?php include "../../../../config/core.php";
 
 	// 
-	if (!$user_id || !$user_right) header('location: /user/');
+	if (!$user_id || !$user_right) go('/user/');
 
 	$user_r = db::query("select * from user where `right` is not null order by ins_dt desc");
 
@@ -16,7 +16,7 @@
 	$page = 1; if ($_GET['page'] && is_int(intval($_GET['page']))) $page = $_GET['page'];
 	$page_age = 50;
 	$page_all = ceil($page_result / $page_age);
-	if ($page > $page_all) $page = $page_all;
+	$page = max(1, min((int)$page, $page_all));
 	$page_start = ($page - 1) * $page_age;
 	$number = $page_start;
 

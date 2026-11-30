@@ -6,11 +6,11 @@
    if (isset($_SESSION['lang'])) $lang = $_SESSION['lang'];
 
    // 
-   $ver = 2.22991;
+   $ver = 2.22997;
 
    // date - time
    $date = date("Y-m-d", time());
-   $time = date("H:m:s", time());
+   $time = date("H:i:s", time());
    $datetime = date('Y-m-d H:i:s', time());
 
    // url

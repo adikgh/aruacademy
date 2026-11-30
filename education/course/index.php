@@ -2,7 +2,7 @@
 
 
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /education/');
+	if (!$user_id) go('/education/');
 
 
 	// Курс деректері
@@ -31,24 +31,26 @@
 		if (mysqli_num_rows($cours)) {
 			$cours_d = mysqli_fetch_assoc($cours);
 			// if ($course_d['info']) $course_d = array_merge($course_d, fun::course_info($course_d['id']));
-		} else header('location: /education/my/');
-	} else header('location: /education/my/');
+		} else go('/education/my/');
+	} else go('/education/my/');
 
 	// Тариф деректері
 	$pack_all = db::query("select * from c_pack where cours_id = '$cours_id' order by number asc");
 	
 	// Жазылымды тексеру
 	// $buy = db::query("select * from c_buy where cours_id = '$cours_id' and user_id = '$user_id' limit 1");
-	$buy = fun::user_buy($cours_id, $user_id);
+	$active = fun::cours_active($cours_id, $user_id);
+	if (!$active) go('/education/my/');
+	$buy = empty($active['club']) ? 1 : 2;
 	if ($buy == 1) {
-		$buy_d = fun::buy($cours_id, $user_id);
+		$buy_d = $active;
 		if ($buy_d['pack_id']) $pack_id = $buy_d['pack_id'];
 	} else if ($buy == 2) {
 		$buy_d = fun::sub_buy2(1, $user_id);
 		if ($buy_d['pack_id']) $pack_id = $buy_d['pack_id'];
 	} else {
 		$buy = 0;
-		header('location: /education/my/');
+		go('/education/my/');
 	}
 			
 	// Тариф деректері
@@ -109,7 +111,7 @@
 					<div class="uitemci_ck">
 						<div class="uitemci_ckt">
 							<div class="uitemci_cktl"><h1 class="uitemci_h"><?=$cours_d['name_'.$lang]?></h1></div>
-							<div class="uitemci_cktr"><div class="lazy_img" data-src="/assets/uploads/course/<?=$cours_d['img']?>"></div></div>
+							<div class="uitemci_cktr"><div class="lazy_img" data-src="<?=fun::file('course', $cours_d['img'])?>"></div></div>
 						</div>
 	
 						<div class="uitemci_ckb">
@@ -135,8 +137,7 @@
 							<? if ($buy_d['ins_dt'] != null && $buy_d['end_dt'] != null):?>
 								<? $result = intval((strtotime($buy_d['end_dt']) - strtotime(date("d.m.Y"))) / (60*60*24)); ?>
 								<? $result2 = intval((strtotime($buy_d['end_dt']) - strtotime($buy_d['ins_dt'])) / (60*60*24)); ?>
-								<?	if ($result > 0) $precent = round(100 / ($result2 / ($result2 - $result))); else $precent = 100; ?>
-							<? endif ?>
+								<?	$precent = $result > 0 && $result2 > 0 ? max(0, round(100 * ($result2 - $result) / $result2)) : 100; ?>
 							<div class="uitemci_time">
 								<div class="uitemci_time_t">
 									<div class="">Басталды: <?=date("d-m-Y", strtotime($buy_d['ins_dt']))?></div>
@@ -151,6 +152,8 @@
 								</div>
 								<div class="uitemci_time_b"><div class="uitemci_time_b2" style="width:<?=$precent?>%"></div></div>
 							</div>
+							<? else: ?><div class="uitemci_time"><div class="uitemci_time_t"><div>Басталды: <?=date("d-m-Y", strtotime($buy_d['ins_dt']))?></div><div>Мерзімсіз</div></div></div>
+							<? endif ?>
 						</div>
 					</div>
 	
@@ -182,7 +185,7 @@
 									<?	$lesson = db::query("select * from c_lesson where block_id = '$block_id' order by number asc"); ?>
 
 									<?
-										if ($open_type == 1) {
+										if ($open_type == 1 && $open_days) {
 											$days = intval((strtotime(date("d.m.Y")) - strtotime($buy_d['ins_dt'])) / (60*60*24));
 											$open_number = floor(($days + $open_days) / $open_days);
 											if ($open_number > $block_d['number'] - $open_start) $open_block = 1; else $open_block = 0;
@@ -210,7 +213,7 @@
 												<? if (fun::lesson_info($lesson_d['id'])) $lesson_d = array_merge($lesson_d, fun::lesson_info($lesson_d['id'])); ?>
 
 												<? 
-													if ($open_type == 2) {
+													if ($open_type == 2 && $open_days) {
 														$days = intval((strtotime(date("d.m.Y")) - strtotime($buy_d['ins_dt'])) / (60*60*24));
 														$open_number = floor(($days + $open_days) / $open_days);
 														if ($open_number > $lesson_d['number'] - $open_start) $open_ls = 1; else $open_ls = 0;
@@ -219,7 +222,7 @@
 													if (!$lesson_d['open']) $open_ls = 0;
 												?>
 
-												<a class="coursls_i" <?=($open_block && $open_ls?'href="../lesson/?id='.$lesson_d['id'].'"':'')?>>
+												<a class="coursls_i" <?=(fun::lesson_open($lesson_d['id'], $user_id)?'href="../lesson/?id='.$lesson_d['id'].'"':'')?>>
 													<div class="coursls_ic">
 														<div class="coursls_in"><?=($lesson_d['number']!=0?$lesson_d['number'].'. ':'')?><?=$lesson_d['name_'.$lang]?></div>
 													</div>

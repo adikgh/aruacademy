@@ -4,6 +4,9 @@
     require 'smsc_api.php';
     require 'fun.php';
     require 't.php';
+    require 'host.php';
+    host_admin_only();
+    if (ADM_SPLIT) go('/education/');
 
     class core {
         public static $user_ph = false;
@@ -78,7 +81,7 @@
 
     // date - time
     $date = date("Y-m-d", time());
-    $time = date("H:m:s", time());
+    $time = date("H:i:s", time());
     $datetime = date('Y-m-d H:i:s', time());
 
     // url

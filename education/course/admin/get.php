@@ -1,9 +1,14 @@
 <? include "../../../config/core_edu.php";
 
+	// admin only
+	if (!$user_right) { http_response_code(403); exit('403'); }
+
+
 	// 
 	if(isset($_GET['add_item_photo'])) {
-		$path = '../../assets/uploads/course/';
-		$allow = array();
+		require_once __DIR__.'/../../../config/drive.php';
+		$path = '../../../assets/uploads/course/';
+		$allow = array('jpg', 'jpeg', 'png', 'webp');
 		$deny = array(
 			'phtml', 'php', 'php3', 'php4', 'php5', 'php6', 'php7', 'phps', 'cgi', 'pl', 'asp', 
 			'aspx', 'shtml', 'shtm', 'htaccess', 'htpasswd', 'ini', 'log', 'sh', 'js', 'html', 
@@ -28,7 +33,7 @@
 				elseif (!empty($allow) && !in_array(strtolower($parts['extension']), $allow)) $error = 'Файлды жүктей алмады';
 				elseif (!empty($deny) && in_array(strtolower($parts['extension']), $deny)) $error = 'Файлды жүктей алмады';
 				else {
-					if (move_uploaded_file($file['tmp_name'], $path . $name)) $success = '<p style="color: green">Файл «' . $name . '» успешно загружен.</p>';
+					if (drive_save($file['tmp_name'], $path . $name)) $success = '<p style="color: green">Файл «' . $name . '» успешно загружен.</p>';
 					else $error = 'Файлды жүктей алмады';
 				}
 			}
@@ -51,79 +56,80 @@
 
 
 	
-	// 
+	// values the form sent; a field the admin did not touch is not sent and stays as it is
+	function cours_fields() {
+		$f = [];
+		if (isset($_POST['name']) && trim($_POST['name']) !== '') $f['name_kz'] = strip_tags(trim($_POST['name']));
+		if (!empty($_POST['access'])) $f['access'] = (int)$_POST['access'];
+		if (!empty($_POST['img'])) $f['img'] = basename($_POST['img']);
+		foreach (['price', 'price_sole'] as $k) if (isset($_POST[$k])) $f[$k] = $_POST[$k] === '' ? null : (int)$_POST[$k];
+		foreach (['new', 'soon', 'selling', 'offer', 'category_id'] as $k) if (isset($_POST[$k])) $f[$k] = (int)$_POST[$k] ?: null;
+		if (isset($_POST['site'])) $f['site'] = trim(preg_replace('~[^a-z0-9_&/-]~i', '', $_POST['site']), '/') ?: null;
+		if (isset($_POST['open_type'])) {
+			$f['open_type'] = in_array((int)$_POST['open_type'], [1, 2]) ? (int)$_POST['open_type'] : null;
+			$f['open_days'] = $f['open_type'] ? max(1, (int)($_POST['open_days'] ?? 0)) : null;
+			$f['open_start'] = $f['open_type'] ? max(1, (int)($_POST['open_start'] ?? 0)) : null;
+		}
+		return $f;
+	}
+	function cours_run($sql, $val) {
+		$st = mysqli_prepare(db::$connect, $sql);
+		if (!$st) return false;
+		$st->bind_param(str_repeat('s', count($val)), ...$val);
+		return $st->execute();
+	}
+	function cours_info_save($id) {
+		$id = (int)$id;
+		foreach (['item', 'assig'] as $k) {
+			if (!isset($_POST[$k])) continue;
+			$n = (int)$_POST[$k] ?: 'NULL';
+			if ($n === 'NULL' && !mysqli_num_rows(db::query("SELECT id FROM `cours_info` where cours_id = $id"))) continue;
+			if (!mysqli_num_rows(db::query("SELECT id FROM `cours_info` where cours_id = $id"))) db::query("INSERT INTO `cours_info`(`cours_id`) VALUES ($id)");
+			db::query("UPDATE `cours_info` SET `$k`=$n WHERE `cours_id`=$id");
+		}
+	}
+
+	//
 	if(isset($_GET['item_add'])) {
-		$name = strip_tags($_POST['name']);
-		$access = strip_tags($_POST['access']);
-		$autor = strip_tags($_POST['autor']);
-		$img = strip_tags($_POST['img']);
-		$price = strip_tags($_POST['price']);
-		$price_sole = strip_tags($_POST['price_sole']);
-		$item = strip_tags($_POST['item']);
-		$assig = strip_tags($_POST['assig']);
-		$id = (mysqli_fetch_assoc(db::query("SELECT max(id) FROM `cours`")))['max(id)'] + 1;
-
-		$ins = db::query("INSERT INTO `cours`(`name_kz`, `name_ru`) VALUES ('$name', '$name')");
-
-		if ($access) $upd = db::query("UPDATE `cours` SET `access`='$access' WHERE `id`='$id'");
-		if ($autor) $upd = db::query("UPDATE `cours` SET `autor`='$autor' WHERE `id`='$id'");
-		if ($img) $upd = db::query("UPDATE `cours` SET `img`='$img' WHERE `id`='$id'");
-		if ($price) $upd = db::query("UPDATE `cours` SET `price`='$price' WHERE `id`='$id'");
-		if ($price_sole) $upd = db::query("UPDATE `cours` SET `price_sole`='$price_sole' WHERE `id`='$id'");
-		if ($item || $assig) {
-			$upd = db::query("UPDATE `cours` SET `info`=1 WHERE `id`='$id'");
-			$ins_info = db::query("INSERT INTO `cours_info`(`cours_id`) VALUES ('$id')");
-			if ($item) $upd = db::query("UPDATE `cours_info` SET `item`='$item' WHERE `cours_id`='$id'");
-			if ($assig) $upd = db::query("UPDATE `cours_info` SET `assig`='$assig' WHERE `cours_id`='$id'");
-		}
-
-		if ($ins) echo 'plus';
-		exit();
+		$f = cours_fields();
+		if (!isset($f['name_kz'])) exit('Курстың атауын жазыңыз');
+		if (empty($f['access'])) exit('Күн санын жазыңыз');
+		$cols = '`'.implode('`,`', array_keys($f)).'`';
+		$marks = implode(',', array_fill(0, count($f), '?'));
+		if (!cours_run("INSERT INTO `cours`($cols) VALUES ($marks)", array_values($f))) exit('Сақталмады');
+		cours_info_save(mysqli_insert_id(db::$connect));
+		exit('plus');
 	}
 
-
-
-
-
-	
-	// 
+	//
 	if(isset($_GET['item_edit'])) {
-		$id = strip_tags($_POST['id']);
-		$name = strip_tags($_POST['name']);
-		$access = strip_tags($_POST['access']);
-		$autor = strip_tags($_POST['autor']);
-		$img = strip_tags($_POST['img']);
-		$price = strip_tags($_POST['price']);
-		$price_sole = strip_tags($_POST['price_sole']);
-		$item = strip_tags($_POST['item']);
-		$assig = strip_tags($_POST['assig']);
+		$id = (int)$_POST['id'];
+		$f = cours_fields();
+		$f['upd_dt'] = $datetime;
+		$set = '`'.implode('`=?,`', array_keys($f)).'`=?';
+		if (!cours_run("UPDATE `cours` SET $set WHERE `id`=?", array_merge(array_values($f), [$id]))) exit('Сақталмады');
+		cours_info_save($id);
+		exit('plus');
+	}
 
-		if ($name) $upd = db::query("UPDATE `cours` SET `name_kz`='$name', `name_ru`='$name', `upd_dt`='$datetime' WHERE `id`='$id'");
-		if ($access) $upd = db::query("UPDATE `cours` SET `access`='$access', `upd_dt`='$datetime' WHERE `id`='$id'");
-		if ($autor) $upd = db::query("UPDATE `cours` SET `autor`='$autor', `upd_dt`='$datetime' WHERE `id`='$id'");
-		if ($img) $upd = db::query("UPDATE `cours` SET `img`='$img', `upd_dt`='$datetime' WHERE `id`='$id'");
-		if ($price) $upd = db::query("UPDATE `cours` SET `price`='$price', `upd_dt`='$datetime' WHERE `id`='$id'");
-		if ($price_sole) $upd = db::query("UPDATE `cours` SET `price_sole`='$price_sole', `upd_dt`='$datetime' WHERE `id`='$id'");
-		if ($item || $assig) {
-			$upd = db::query("UPDATE `cours` SET `info` = 1 WHERE `id` = '$id'");
-			if (mysqli_num_rows(db::query("SELECT * FROM `cours_info` where cours_id = '$id'")) == 0) $ins_info = db::query("INSERT INTO `cours_info`(`cours_id`) VALUES ('$id')");
-			if ($item) $upd = db::query("UPDATE `cours_info` SET `item`='$item' WHERE `cours_id`='$id'");
-			if ($assig) $upd = db::query("UPDATE `cours_info` SET `assig`='$assig' WHERE `cours_id`='$id'");
-		}
-
-		echo 'plus';
+	// archive on / off
+	if(isset($_GET['cours_arh'])) {
+		$id = (int)$_POST['id'];
+		echo db::query("UPDATE `cours` SET `arh` = IF(`arh` = 1, NULL, 1), `upd_dt`='$datetime' WHERE `id`=$id") ? 'yes' : 'Сақталмады';
 		exit();
 	}
 
-
-
-
-
-
-
-
-
-
+	//
+	if(isset($_GET['block_add'])) {
+		$cours_id = (int)$_POST['cours_id'];
+		$pack_id = !empty($_POST['pack_id']) ? (int)$_POST['pack_id'] : null;
+		$name = strip_tags(trim($_POST['name']));
+		if ($name === '') exit('Тақырыпты жазыңыз');
+		$w = $pack_id ? "pack_id = $pack_id" : "cours_id = $cours_id";
+		$number = (int)mysqli_fetch_assoc(db::query("select max(number) m from c_block where $w"))['m'] + 1;
+		echo cours_run("INSERT INTO `c_block`(`cours_id`, `pack_id`, `number`, `name_kz`) VALUES (?,?,?,?)", [$cours_id, $pack_id, $number, $name]) ? 'yes' : 'Сақталмады';
+		exit();
+	}
 
 	// 
 	if(isset($_GET['cours_copy'])) {
@@ -306,11 +312,13 @@
 		// 	$ins_block = db::query("INSERT INTO `course_block`(`number`, `course_id`, `name_kz`, `name_ru`) VALUES (1, '$course_id', '$cours_name_kz', '$cours_name_ru')");
 		// }
 		
-		$id = (mysqli_fetch_assoc(db::query("SELECT max(id) FROM `c_lesson`")))['max(id)'] + 1;
-		$number = fun::lesson_next_number($block_id);
-		$ins = db::query("INSERT INTO `c_lesson`(`cours_id`, `block_id`, `number`, `name_kz`, `open`) VALUES ('$course_id', '$block_id', '$number', '$name', 1)");
+		$number = fun::lesson_next_number((int)$block_id);
+		$ins = cours_run("INSERT INTO `c_lesson`(`cours_id`, `block_id`, `number`, `name_kz`, `open`) VALUES (?,?,?,?,?)",
+			[(int)$course_id, $block_id ? (int)$block_id : null, $number, $name, $open === '0' ? null : 1]);
+		if (!$ins) exit('Сақталмады');
+		$id = mysqli_insert_id(db::$connect);
 
-		if ($youtube) $ins_li = db::query("INSERT INTO `c_lesson_item`(`lesson_id`, `number`, `type`, `type_name`, `type_video`, `txt`) VALUES ('$id', 1, 'video', 'Сабақ', 'youtube', '$youtube')");
+		if ($youtube) cours_run("INSERT INTO `c_lesson_item`(`lesson_id`, `number`, `type`, `type_name`, `type_video`, `txt`) VALUES (?, 1, 'video', 'Сабақ', 'youtube', ?)", [$id, $youtube]);
 		// if ($txt) $ins_li = db::query("INSERT INTO `c_lesson_item`(`lesson_id`, `number`, `type`, `txt`) VALUES ('$id', 2, 'txt', '$txt')");
 		
 		if ($ins) echo 'yes';

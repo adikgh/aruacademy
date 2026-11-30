@@ -1,7 +1,7 @@
 <?php include "../../../../config/core.php";
 	
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /user/');
+	if (!$user_id) go('/user/');
 
 	// Курс деректері
 	if (isset($_GET['id']) || $_GET['id'] != '') {
@@ -13,8 +13,8 @@
 			$autor = fun::autor($cours_d['autor_id']);
 			// $bookmark = fun::bookmark($cours_d['id'], $user_id);
 			
-		} else header('location: /user/cours/');
-	} else header('location: /user/cours/');
+		} else go('/user/cours/');
+	} else go('/user/cours/');
 	
 
 	$pack = db::query("select * from c_pack where cours_id = '$cours_id'");

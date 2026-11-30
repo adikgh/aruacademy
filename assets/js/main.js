@@ -136,14 +136,14 @@ $(document).ready(function() {
 
 
 	// 
-	var swiper = new Swiper(".swiper_catalog", {
+	if (window.Swiper) new Swiper(".swiper_catalog", {
 		slidesPerView: "auto",
 		navigation: {
 		  nextEl: ".swiper-button-next1",
 		  prevEl: ".swiper-button-prev1",
 		},
 	});
-	var swiper = new Swiper(".swiper_catalog2", {
+	if (window.Swiper) new Swiper(".swiper_catalog2", {
 		slidesPerView: "auto",
 		navigation: {
 		  nextEl: ".swiper-button-next2",

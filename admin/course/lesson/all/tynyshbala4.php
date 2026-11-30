@@ -32,8 +32,8 @@
                if (($ls_d['number']==$number_next && $ls_d['status_id'] != 6) || ($ls_d['number']==$number_next && $user_right)) $lesson_next_id = $ls_d['id'];
             }
 
-         } else { header('location: /u/c/'); }
-   } else { header('location: /u/'); }
+         } else { go('/u/c/'); }
+   } else { go('/u/'); }
 
    // site setting
 	$menu_name = 'lesson';

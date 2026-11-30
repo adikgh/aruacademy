@@ -1,7 +1,7 @@
 <? include dirname(__FILE__)."/../../config/core_edu.php";
 	
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /education/');
+	if (!$user_id) go('/education/');
 
 
 	// Курс деректері
@@ -30,8 +30,8 @@
 		if (mysqli_num_rows($cours)) {
 			$cours_d = mysqli_fetch_assoc($cours);
 			// if ($course_d['info']) $course_d = array_merge($course_d, fun::course_info($course_d['id']));
-		} else header('location: /education/my/');
-	} else header('location: /education/my/');
+		} else go('/education/my/');
+	} else go('/education/my/');
 
 	// Тариф деректері
 	$pack_all = db::query("select * from c_pack where cours_id = '$cours_id' order by number asc");

@@ -1,7 +1,7 @@
 <?php include "../../config/core.php";
 
 	// Қолданушыны тексеру
-	if (!$user_id) header('location: /user/sign_in.php');
+	if (!$user_id) go('/user/sign_in.php');
 
 	// Сайттың баптаулары
 	$menu_name = 'reviews';
