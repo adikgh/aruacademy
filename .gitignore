@@ -3,3 +3,6 @@
 
 /config/drive_key.php
 /config/drive_map.php
+
+/config/ftp.php
+/assets/uploads/
